@@ -1,19 +1,19 @@
 # vim: set ts=4 sw=4 et:
 FROM nixos/nix:2.36.1@sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90
 
-RUN printf 'nix:x:1000:1000::/home/nix:/bin/sh\n' >> /etc/passwd && \
+RUN printf 'nix:x:1000:1000::/root:/bin/sh\n' >> /etc/passwd && \
     printf 'nix:x:1000:\n' >> /etc/group && \
     printf 'nix:!:19000:0:99999:7:::\n' >> /etc/shadow && \
-    mkdir -p /home/nix && \
-    chown -R nix:nix /home/nix /nix
+    mkdir -p /root && \
+    chown -R nix:nix /nix /root
 
 USER nix
 
-ENV MANPATH=/home/nix/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man \
-    TZDIR=/home/nix/.nix-profile/share/zoneinfo \
-    NIX_PATH=/nix/var/nix/profiles/per-user/home/nix/channels:/home/nix/.nix-defexpr/channels \
-    PATH=/home/nix/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
-    _=/home/nix/.nix-profile/bin/env
+ENV MANPATH=/root/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man \
+    TZDIR=/root/.nix-profile/share/zoneinfo \
+    NIX_PATH=/nix/var/nix/profiles/per-user/root/channels:/root/.nix-defexpr/channels \
+    PATH=/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
+    _=/root/.nix-profile/bin/env
 
 RUN mkdir -p ~/.config/nix ~/.cache/nix-index && \
     echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf && \
@@ -48,6 +48,6 @@ RUN nix profile add \
     nixpkgs#yq \
     nixpkgs#zip
 
-WORKDIR /home/nix
+WORKDIR /root
 
 CMD ["sleep", "infinity"]
