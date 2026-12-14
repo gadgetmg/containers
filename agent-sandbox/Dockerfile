@@ -14,10 +14,8 @@ ENV MANPATH=/home/nix/.nix-profile/share/man:/nix/var/nix/profiles/default/share
     PATH=/home/nix/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
     _=/home/nix/.nix-profile/bin/env
 
-RUN mkdir -p ~/.config/nix && \
-    echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
-
-RUN mkdir -p ~/.cache/nix-index && \
+RUN mkdir -p ~/.config/nix ~/.cache/nix-index && \
+    echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf && \
     curl -L https://github.com/nix-community/nix-index-database/releases/latest/download/index-x86_64-linux -o ~/.cache/nix-index/files
 
 RUN nix profile add \
