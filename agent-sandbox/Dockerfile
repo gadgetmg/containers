@@ -10,6 +10,7 @@ RUN printf 'nix:x:1000:1000::/home/nix:/bin/sh\n' >> /etc/passwd && \
 USER nix
 
 ENV MANPATH=/home/nix/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man \
+    TZDIR=/home/nix/.nix-profile/share/zoneinfo \
     NIX_PATH=/nix/var/nix/profiles/per-user/home/nix/channels:/home/nix/.nix-defexpr/channels \
     PATH=/home/nix/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
     _=/home/nix/.nix-profile/bin/env
@@ -40,7 +41,7 @@ RUN nix profile add \
     nixpkgs#sqlite \
     nixpkgs#tmux \
     nixpkgs#tree \
-    nixpkgs#tzdata \
+    nixpkgs#tzdata^out \
     nixpkgs#unzip \
     nixpkgs#uv \
     nixpkgs#xz \
