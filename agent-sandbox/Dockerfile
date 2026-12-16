@@ -15,9 +15,9 @@ ENV MANPATH=/root/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man
     PATH=/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
     _=/root/.nix-profile/bin/env
 
-RUN mkdir -p ~/.config/nix ~/.cache/nix-index && \
-    echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf && \
-    curl -L https://github.com/nix-community/nix-index-database/releases/latest/download/index-x86_64-linux -o ~/.cache/nix-index/files
+RUN mkdir -p /root/.config/nix /root/.cache/nix-index && \
+    echo "experimental-features = nix-command flakes" >> /root/.config/nix/nix.conf && \
+    curl -L https://github.com/nix-community/nix-index-database/releases/latest/download/index-x86_64-linux -o /root/.cache/nix-index/files
 
 RUN nix profile add \
     nixpkgs#bzip2 \
