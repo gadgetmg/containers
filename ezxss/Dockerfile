@@ -1,4 +1,4 @@
-FROM php:8.6.0-apache-bookworm@sha256:71fd99794aa41ac45cb14a2830570f3c9dc858f347fd8ed585475ae697c4178a
+FROM php:8.6.1-apache-bookworm@sha256:20558055c7f598a635528c360ee5c166bcc5909017359bfdc94f4f244f972599
 
 # Install mysql PHP extension
 # Use production PHP config
