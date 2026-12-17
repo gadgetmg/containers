@@ -7,17 +7,20 @@ RUN printf 'nix:x:1000:1000::/root:/bin/sh\n' >> /etc/passwd && \
     mkdir -p /root && \
     chown -R nix:nix /nix /root
 
+RUN mkdir -p /var/cache/nix-index && \
+    curl -L https://github.com/nix-community/nix-index-database/releases/latest/download/index-x86_64-linux -o /var/cache/nix-index/files
+
 USER nix
 
 ENV MANPATH=/root/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man \
     TZDIR=/root/.nix-profile/share/zoneinfo \
     NIX_PATH=/nix/var/nix/profiles/per-user/root/channels:/root/.nix-defexpr/channels \
+    NIX_INDEX_DATABASE=/var/cache/nix-index \
     PATH=/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
     _=/root/.nix-profile/bin/env
 
-RUN mkdir -p /root/.config/nix /root/.cache/nix-index && \
-    echo "experimental-features = nix-command flakes" >> /root/.config/nix/nix.conf && \
-    curl -L https://github.com/nix-community/nix-index-database/releases/latest/download/index-x86_64-linux -o /root/.cache/nix-index/files
+RUN mkdir -p ~/.config/nix && \
+    echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 
 RUN nix profile add \
     nixpkgs#bzip2 \
