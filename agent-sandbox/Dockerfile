@@ -10,12 +10,16 @@ RUN printf 'nix:x:1000:1000::/root:/bin/sh\n' >> /etc/passwd && \
 RUN mkdir -p /var/cache/nix-index && \
     curl -L https://github.com/nix-community/nix-index-database/releases/latest/download/index-x86_64-linux -o /var/cache/nix-index/files
 
+COPY comma-picker /usr/local/bin/comma-picker
+RUN chmod +x /usr/local/bin/comma-picker
+
 USER nix
 
 ENV MANPATH=/root/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man \
     TZDIR=/root/.nix-profile/share/zoneinfo \
     NIX_PATH=/nix/var/nix/profiles/per-user/root/channels:/root/.nix-defexpr/channels \
     NIX_INDEX_DATABASE=/var/cache/nix-index \
+    COMMA_PICKER=/usr/local/bin/comma-picker \
     PATH=/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin \
     _=/root/.nix-profile/bin/env
 

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Deterministic non-interactive picker for comma (COMMA_PICKER).
+# stdin: newline-separated nixpkgs attributes (comma only invokes the picker
+# when >1 candidate). stdout: the chosen attribute.
+# Heuristic: shortest attribute name after stripping the trailing .<output>
+# suffix; ties resolved by input order (first wins).
+# Headless controls:
+#   COMMA_PICK_OVERRIDE=<attr>  force this candidate; must appear in the
+#                               offered list, otherwise fall back to heuristic
+#   COMMA_PICK_LOG=<file>       append "offered=[...] chosen=..." per decision
+awk -v override="$COMMA_PICK_OVERRIDE" -v logfile="$COMMA_PICK_LOG" '
+{
+  cands[NR] = $0
+  name = $0
+  sub(/\.[^.]*$/, "", name)
+  n = length(name)
+  if (NR == 1 || n < min) { min = n; best = $0 }
+}
+END {
+  pick = best
+  note = ""
+  if (override != "") {
+    ok = 0
+    for (i = 1; i <= NR; i++) if (cands[i] == override) { pick = override; ok = 1; break }
+    note = ok ? " override" : " override-invalid-fallback"
+  }
+  if (logfile != "") {
+    offered = ""
+    for (i = 1; i <= NR; i++) offered = offered (i > 1 ? "," : "") cands[i]
+    printf "offered=[%s] chosen=%s%s\n", offered, pick, note >> logfile
+  }
+  print pick
+}'
